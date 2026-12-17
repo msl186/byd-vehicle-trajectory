@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2026 msl186
+Copyright (c) 2026 byd-tracker contributors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -11,6 +11,11 @@ furnished to do so, subject to the following conditions:
 
 The above copyright notice and this permission notice shall be included in all
 copies or substantial portions of the Software.
+
+EXCEPTION: the `wbsk/` directory (white-box crypto library and its lookup
+tables) is NOT covered by this license and must not be redistributed or used
+commercially. It is provided solely for running your own private deployment
+against your own vehicle.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,

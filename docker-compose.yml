@@ -1,0 +1,39 @@
+services:
+  byd-tracker:
+    build: .
+    image: byd-tracker:latest
+    container_name: byd-tracker
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8787}:8787"
+    environment:
+      API_SECRET: "${API_SECRET:?请在 .env 里设置 API_SECRET}"
+      DB_PATH: /data/tracker.db
+      PORT: "8787"
+      TZ: "${TZ:-Asia/Shanghai}"
+      AMAP_KEY: "${AMAP_KEY:-}"
+    volumes:
+      - ./data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8787/health',timeout=4)"]
+      interval: 60s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
+
+  # 可选：Cloudflare Tunnel（不用开公网端口）。用之前先 cloudflared tunnel login/create
+  # 并把 <tunnel-id>.json 放到 ./cloudflared/ 下，config.yml 里 service 指向 http://byd-tracker:8787
+  # tunnel:
+  #   image: cloudflare/cloudflared:latest
+  #   container_name: byd-tracker-tunnel
+  #   restart: unless-stopped
+  #   command: tunnel --no-autoupdate --config /etc/cloudflared/config.yml run
+  #   volumes:
+  #     - ./cloudflared:/etc/cloudflared
+  #   depends_on:
+  #     - byd-tracker

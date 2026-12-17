@@ -1,0 +1,14 @@
+.env
+data/
+*.db
+*.db-wal
+*.db-shm
+__pycache__/
+*.pyc
+.venv/
+venv/
+.idea/
+.vscode/
+.DS_Store
+cloudflared/*.json
+cloudflared/*.yml
