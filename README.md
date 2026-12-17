@@ -37,7 +37,7 @@
 ## 一键部署（推荐）
 
 ```bash
-git clone <你的仓库地址> byd-tracker
+git clone https://github.com/msl186/byd-vehicle-trajectory.git byd-tracker
 cd byd-tracker
 ./install.sh
 ```
